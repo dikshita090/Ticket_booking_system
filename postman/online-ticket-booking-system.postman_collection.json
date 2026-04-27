@@ -1,0 +1,177 @@
+{
+  "info": {
+    "name": "Online Ticket Booking System",
+    "_postman_id": "0f9d07ad-e32f-4628-a0a4-44de9a4f0001",
+    "description": "Sample requests for the Online Ticket Booking System backend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register User",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ayush\",\n  \"email\": \"ayush@example.com\",\n  \"password\": \"secret123\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/users/register",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "users",
+            "register"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Login User",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"ayush@example.com\",\n  \"password\": \"secret123\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/users/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "users",
+            "login"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Book Ticket",
+      "request": {
+        "method": "POST",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ayush@example.com",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "secret123",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"source\": \"Delhi\",\n  \"destination\": \"Mumbai\",\n  \"travelDate\": \"2026-05-10\",\n  \"userId\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/tickets/book",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "tickets",
+            "book"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Cancel Ticket",
+      "request": {
+        "method": "DELETE",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ayush@example.com",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "secret123",
+              "type": "string"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8080/tickets/cancel/10",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "tickets",
+            "cancel",
+            "10"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get User Tickets",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ayush@example.com",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "secret123",
+              "type": "string"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8080/tickets/user/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "tickets",
+            "user",
+            "1"
+          ]
+        }
+      }
+    }
+  ]
+}
